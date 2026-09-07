@@ -1,0 +1,14 @@
+{
+  "name": "AstraBot Computer",
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": {
+      "label": "AstraBot desktop",
+      "visibility": "public"
+    }
+  },
+  "onCreateCommand": "bash -lc 'until docker info >/dev/null 2>&1; do sleep 2; done; docker build -q -t astrabot-computer . && docker rm -f astrabot 2>/dev/null || true; docker run -d --name astrabot -p 7860:7860 astrabot-computer'",
+  "postAttachCommand": "docker start astrabot 2>/dev/null || true",
+  "remoteUser": "codespace"
+}
